@@ -17,7 +17,7 @@ jobs:
       - name: 核对版本、文件和校验值
         run: |
           tag="v$(jq -r .version version.json)"
-          git diff --exit-code "refs/tags/$tag" HEAD -- Huangqi.exe Huangqi.apk index.html SHA256SUMS.txt version.json
+          git diff --exit-code "refs/tags/$tag" HEAD -- Huangqi.exe Huangqi.apk index.html SHA256SUMS.txt version.json updates.json
           sha256sum --check SHA256SUMS.txt
       - name: 发布 Windows、安卓和离线网页版
         env:
