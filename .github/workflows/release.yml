@@ -1,7 +1,9 @@
 name: 发布游戏安装包
 on:
   push:
-    tags: ['v*.*.*']
+    branches: [main]
+    paths: ['version.json', '.github/workflows/release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,16 +13,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: 核对版本、文件和校验值
         run: |
-          test "v$(jq -r .version version.json)" = "$GITHUB_REF_NAME"
+          tag="v$(jq -r .version version.json)"
+          git diff --exit-code "refs/tags/$tag" HEAD -- Huangqi.exe Huangqi.apk index.html SHA256SUMS.txt version.json
           sha256sum --check SHA256SUMS.txt
       - name: 发布 Windows、安卓和离线网页版
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "黄岐高级中学模拟器 $GITHUB_REF_NAME · $(jq -r .date version.json)" \
+          tag="v$(jq -r .version version.json)"
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" --verify-tag \
+            --title "黄岐高级中学模拟器 $tag · $(jq -r .date version.json)" \
             --notes-file README.md \
             Huangqi.exe Huangqi.apk index.html SHA256SUMS.txt
 
