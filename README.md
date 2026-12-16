@@ -6,6 +6,8 @@
 
 [直接在线玩](https://laity-w-sudo.github.io/Huang-Qi-Senior-High-School-Campus-Simulator/)　·　[Windows 版](https://github.com/laity-w-sudo/Huang-Qi-Senior-High-School-Campus-Simulator/raw/refs/heads/main/Huangqi.exe)　·　[安卓 APK](https://github.com/laity-w-sudo/Huang-Qi-Senior-High-School-Campus-Simulator/raw/refs/heads/main/Huangqi.apk)　·　[离线网页](https://github.com/laity-w-sudo/Huang-Qi-Senior-High-School-Campus-Simulator/raw/refs/heads/main/index.html)
 
+![从篮球场看教学楼与南旋梯](https://raw.githubusercontent.com/laity-w-sudo/Huang-Qi-Senior-High-School-Campus-Simulator/main/campus.jpg)
+
 ## 这一版可以去哪儿
 
 - 站在校外透过铁栏杆看操场，也可以从大门右侧的小门进去，向右转进停车场。

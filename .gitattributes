@@ -1,0 +1,5 @@
+# Keep published bytes identical to SHA256SUMS on every platform.
+* -text
+*.md text eol=lf
+*.yml text eol=lf
+

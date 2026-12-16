@@ -1,0 +1,26 @@
+name: 发布游戏安装包
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 核对版本、文件和校验值
+        run: |
+          test "v$(jq -r .version version.json)" = "$GITHUB_REF_NAME"
+          sha256sum --check SHA256SUMS.txt
+      - name: 发布 Windows、安卓和离线网页版
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "黄岐高级中学模拟器 $GITHUB_REF_NAME · $(jq -r .date version.json)" \
+            --notes-file README.md \
+            Huangqi.exe Huangqi.apk index.html SHA256SUMS.txt
+
