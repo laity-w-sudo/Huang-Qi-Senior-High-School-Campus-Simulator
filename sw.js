@@ -1,4 +1,4 @@
-const cacheName='huangqi-campus-2.1.0-4869803069df'
+const cacheName='huangqi-campus-2.2.0-b9ca619f955e'
 const paths=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(paths.map(path=>new Request(path,{cache:'reload'})))))
